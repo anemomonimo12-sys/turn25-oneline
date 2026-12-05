@@ -15,10 +15,14 @@ LINE = (
 
 
 def main() -> None:
+    # Self-check the gate before writing: 1-240 chars, single line, not blank.
+    assert 1 <= len(LINE) <= 240, f"line is {len(LINE)} chars, gate needs 1-240"
+    assert "\n" not in LINE and LINE.strip(), "line must be one non-blank line"
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
+    print(f"wrote /output/entry.txt ({len(LINE)} chars)")
 
 
 if __name__ == "__main__":
